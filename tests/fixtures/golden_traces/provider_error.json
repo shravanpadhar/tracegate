@@ -1,0 +1,14 @@
+{
+ "trace": {
+  "case_id": "T2-status-001",
+  "question": "provider_error",
+  "steps": [],
+  "final": null,
+  "stopped_reason": "provider_error"
+ },
+ "expected": {
+  "labels": [],
+  "status": "errored",
+  "failure_type": "PROVIDER_ERROR"
+ }
+}

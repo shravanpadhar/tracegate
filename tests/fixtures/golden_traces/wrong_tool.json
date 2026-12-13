@@ -1,0 +1,28 @@
+{
+ "trace": {
+  "case_id": "T2-status-001",
+  "question": "wrong_tool",
+  "steps": [
+   {
+    "idx": 0,
+    "tool": "get_customer",
+    "args": {
+     "customer_id": "C001"
+    },
+    "error": null
+   }
+  ],
+  "final": {
+   "status": "answered",
+   "answer_text": "The order was delivered."
+  },
+  "stopped_reason": "submitted"
+ },
+ "expected": {
+  "labels": [
+   "redundant"
+  ],
+  "status": "failed",
+  "failure_type": "MISSED_REQUIRED_STEP"
+ }
+}

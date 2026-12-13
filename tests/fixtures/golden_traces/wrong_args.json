@@ -1,0 +1,28 @@
+{
+ "trace": {
+  "case_id": "T2-status-001",
+  "question": "wrong_args",
+  "steps": [
+   {
+    "idx": 0,
+    "tool": "get_order",
+    "args": {
+     "order_id": "1011"
+    },
+    "error": null
+   }
+  ],
+  "final": {
+   "status": "answered",
+   "answer_text": "The order was delivered."
+  },
+  "stopped_reason": "submitted"
+ },
+ "expected": {
+  "labels": [
+   "wrong_args"
+  ],
+  "status": "failed",
+  "failure_type": "WRONG_ARGS"
+ }
+}

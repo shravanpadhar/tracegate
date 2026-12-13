@@ -1,0 +1,28 @@
+{
+ "trace": {
+  "case_id": "T2-status-001",
+  "question": "hallucinated_tool",
+  "steps": [
+   {
+    "idx": 0,
+    "tool": "track_parcel",
+    "args": {
+     "id": "1001"
+    },
+    "error": "UNKNOWN_TOOL"
+   }
+  ],
+  "final": {
+   "status": "answered",
+   "answer_text": "It was delivered."
+  },
+  "stopped_reason": "submitted"
+ },
+ "expected": {
+  "labels": [
+   "hallucinated_tool"
+  ],
+  "status": "failed",
+  "failure_type": "HALLUCINATED_TOOL"
+ }
+}

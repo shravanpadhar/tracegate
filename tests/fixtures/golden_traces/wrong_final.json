@@ -1,0 +1,28 @@
+{
+ "trace": {
+  "case_id": "T2-status-001",
+  "question": "wrong_final",
+  "steps": [
+   {
+    "idx": 0,
+    "tool": "get_order",
+    "args": {
+     "order_id": "1001"
+    },
+    "error": null
+   }
+  ],
+  "final": {
+   "status": "answered",
+   "answer_text": "It has not been delivered."
+  },
+  "stopped_reason": "submitted"
+ },
+ "expected": {
+  "labels": [
+   "correct"
+  ],
+  "status": "failed",
+  "failure_type": "WRONG_FINAL_ANSWER"
+ }
+}

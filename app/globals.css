@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tokens are RGB channels so Tailwind opacity modifiers work. Dark is the default. */
+:root {
+  --bg: 11 15 20;
+  --surface: 18 24 33;
+  --border: 34 48 65;
+  --text: 230 237 243;
+  --muted: 139 155 176;
+  --accent: 79 209 197;
+  --pass: 63 185 80;
+  --fail: 248 81 73;
+  --warn: 210 153 34;
+  --info: 88 166 255;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: 255 255 255;
+  --surface: 246 248 250;
+  --border: 208 215 222;
+  --text: 31 35 40;
+  --muted: 89 99 110;
+  --accent: 14 124 116;
+  --pass: 26 127 55;
+  --fail: 207 34 46;
+  --warn: 154 103 0;
+  --info: 9 105 218;
+  color-scheme: light;
+}
+
+body {
+  @apply bg-bg font-sans text-text antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 2px;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+h1 {
+  @apply text-2xl font-semibold;
+}
+
+h2 {
+  @apply mb-3 text-lg font-semibold;
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-border bg-surface p-5;
+  }
+  .link {
+    @apply text-accent hover:underline;
+  }
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border px-4 text-sm font-medium hover:border-accent disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn border-accent bg-accent text-bg;
+  }
+  .field {
+    @apply min-h-11 w-full rounded-lg border border-border bg-bg px-3 py-2 text-sm;
+  }
+  .skeleton {
+    @apply animate-pulse rounded-lg bg-border/60 motion-reduce:animate-none;
+  }
+  .data {
+    @apply w-full border-collapse text-sm tabular-nums;
+  }
+  .data th {
+    @apply sticky top-0 border-b border-border bg-surface px-3 py-2 text-left font-medium text-muted;
+  }
+  .data td {
+    @apply border-b border-border px-3 py-2 align-top;
+  }
+}
+
+/* Below 768px tables become stacked cards; each cell shows its column name. */
+@media (max-width: 767px) {
+  .data.stack thead {
+    @apply sr-only;
+  }
+  .data.stack tr {
+    @apply mb-3 block rounded-lg border border-border p-2;
+  }
+  .data.stack td {
+    @apply flex min-h-8 items-center justify-between gap-3 border-0 px-2 py-1 text-right;
+  }
+  .data.stack td::before {
+    content: attr(data-label);
+    @apply text-left text-muted;
+  }
+  .data.stack td.secondary {
+    @apply hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,59 @@
+{
+ "trace": {
+  "case_id": "T1-price-001",
+  "question": "redundant",
+  "steps": [
+   {
+    "idx": 0,
+    "tool": "search_products",
+    "args": {
+     "query": "Steel Water Bottle"
+    },
+    "error": null
+   },
+   {
+    "idx": 1,
+    "tool": "search_products",
+    "args": {
+     "query": "Steel Water Bottle"
+    },
+    "error": null
+   },
+   {
+    "idx": 2,
+    "tool": "get_product",
+    "args": {
+     "sku": "SKU-001"
+    },
+    "error": null
+   },
+   {
+    "idx": 3,
+    "tool": "convert_currency",
+    "args": {
+     "amount": 4249,
+     "from": "INR",
+     "to": "USD"
+    },
+    "error": null
+   }
+  ],
+  "final": {
+   "status": "answered",
+   "answer_text": "It costs 50.99 USD.",
+   "value": 50.99,
+   "currency": "USD"
+  },
+  "stopped_reason": "submitted"
+ },
+ "expected": {
+  "labels": [
+   "correct",
+   "redundant",
+   "correct",
+   "correct"
+  ],
+  "status": "passed",
+  "failure_type": null
+ }
+}

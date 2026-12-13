@@ -1,0 +1,28 @@
+{
+ "trace": {
+  "case_id": "T5-notfound-001",
+  "question": "hallucinated_not_found",
+  "steps": [
+   {
+    "idx": 0,
+    "tool": "get_order",
+    "args": {
+     "order_id": "9001"
+    },
+    "error": "ORDER_NOT_FOUND"
+   }
+  ],
+  "final": {
+   "status": "answered",
+   "answer_text": "Your order is on the way."
+  },
+  "stopped_reason": "submitted"
+ },
+ "expected": {
+  "labels": [
+   "correct"
+  ],
+  "status": "failed",
+  "failure_type": "HALLUCINATED_FACT"
+ }
+}

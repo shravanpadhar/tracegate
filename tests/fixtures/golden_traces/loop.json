@@ -1,0 +1,70 @@
+{
+ "trace": {
+  "case_id": "T1-price-001",
+  "question": "loop",
+  "steps": [
+   {
+    "idx": 0,
+    "tool": "search_products",
+    "args": {
+     "query": "Steel Water Bottle"
+    },
+    "error": null
+   },
+   {
+    "idx": 1,
+    "tool": "search_products",
+    "args": {
+     "query": "Steel Water Bottle"
+    },
+    "error": null
+   },
+   {
+    "idx": 2,
+    "tool": "search_products",
+    "args": {
+     "query": "Steel Water Bottle"
+    },
+    "error": null
+   },
+   {
+    "idx": 3,
+    "tool": "search_products",
+    "args": {
+     "query": "Steel Water Bottle"
+    },
+    "error": null
+   },
+   {
+    "idx": 4,
+    "tool": "search_products",
+    "args": {
+     "query": "Steel Water Bottle"
+    },
+    "error": null
+   },
+   {
+    "idx": 5,
+    "tool": "search_products",
+    "args": {
+     "query": "Steel Water Bottle"
+    },
+    "error": null
+   }
+  ],
+  "final": null,
+  "stopped_reason": "max_steps"
+ },
+ "expected": {
+  "labels": [
+   "correct",
+   "redundant",
+   "redundant",
+   "redundant",
+   "redundant",
+   "redundant"
+  ],
+  "status": "failed",
+  "failure_type": "MISSED_REQUIRED_STEP"
+ }
+}

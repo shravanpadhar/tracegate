@@ -1,0 +1,70 @@
+{
+ "trace": {
+  "case_id": "T10-math-001",
+  "question": "loop_after_work",
+  "steps": [
+   {
+    "idx": 0,
+    "tool": "calculate",
+    "args": {
+     "expression": "1249*3"
+    },
+    "error": null
+   },
+   {
+    "idx": 1,
+    "tool": "calculate",
+    "args": {
+     "expression": "1249*3"
+    },
+    "error": null
+   },
+   {
+    "idx": 2,
+    "tool": "calculate",
+    "args": {
+     "expression": "1249*3"
+    },
+    "error": null
+   },
+   {
+    "idx": 3,
+    "tool": "calculate",
+    "args": {
+     "expression": "1249*3"
+    },
+    "error": null
+   },
+   {
+    "idx": 4,
+    "tool": "calculate",
+    "args": {
+     "expression": "1249*3"
+    },
+    "error": null
+   },
+   {
+    "idx": 5,
+    "tool": "calculate",
+    "args": {
+     "expression": "1249*3"
+    },
+    "error": null
+   }
+  ],
+  "final": null,
+  "stopped_reason": "max_steps"
+ },
+ "expected": {
+  "labels": [
+   "correct",
+   "redundant",
+   "redundant",
+   "redundant",
+   "redundant",
+   "redundant"
+  ],
+  "status": "failed",
+  "failure_type": "LOOP_OR_STEP_LIMIT"
+ }
+}

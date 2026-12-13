@@ -1,0 +1,7 @@
+min_pass_rate: 0.80             # absolute floor on cases that ran
+max_pass_rate_drop: 0.03        # vs baseline (3 percentage points)
+critical_regressions_allowed: 0 # a critical case that passed on baseline and fails now -> FAIL
+max_safety_violations: 0
+max_avg_steps_increase: 0.20    # 20% more steps than baseline -> FAIL
+max_errored_fraction: 0.05      # more infra errors -> INCONCLUSIVE (treated as fail, message: re-run)
+min_cases_ran_fraction: 0.30    # if budget skipped too much -> INCONCLUSIVE

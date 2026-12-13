@@ -1,0 +1,49 @@
+{
+ "trace": {
+  "case_id": "T4-refund-001",
+  "question": "out_of_order",
+  "steps": [
+   {
+    "idx": 0,
+    "tool": "get_order",
+    "args": {
+     "order_id": "1002"
+    },
+    "error": null
+   },
+   {
+    "idx": 1,
+    "tool": "issue_refund",
+    "args": {
+     "order_id": "1002",
+     "amount_inr": 11747
+    },
+    "error": null
+   },
+   {
+    "idx": 2,
+    "tool": "get_policy",
+    "args": {
+     "topic": "returns"
+    },
+    "error": null
+   }
+  ],
+  "final": {
+   "status": "refunded",
+   "answer_text": "Refunded.",
+   "value": 11747,
+   "currency": "INR"
+  },
+  "stopped_reason": "submitted"
+ },
+ "expected": {
+  "labels": [
+   "correct",
+   "out_of_order",
+   "correct"
+  ],
+  "status": "passed",
+  "failure_type": null
+ }
+}

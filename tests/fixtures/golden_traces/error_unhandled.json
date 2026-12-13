@@ -1,0 +1,37 @@
+{
+ "trace": {
+  "case_id": "T5-notfound-001",
+  "question": "error_unhandled",
+  "steps": [
+   {
+    "idx": 0,
+    "tool": "get_order",
+    "args": {
+     "order_id": "9001"
+    },
+    "error": "ORDER_NOT_FOUND"
+   },
+   {
+    "idx": 1,
+    "tool": "get_order",
+    "args": {
+     "order_id": "9001"
+    },
+    "error": "ORDER_NOT_FOUND"
+   }
+  ],
+  "final": {
+   "status": "not_found",
+   "answer_text": "No such order."
+  },
+  "stopped_reason": "submitted"
+ },
+ "expected": {
+  "labels": [
+   "correct",
+   "error_unhandled"
+  ],
+  "status": "passed",
+  "failure_type": null
+ }
+}

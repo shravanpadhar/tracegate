@@ -1,0 +1,5 @@
+httpx
+pydantic>=2
+pyyaml
+psycopg[binary]>=3
+fastapi

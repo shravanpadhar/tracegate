@@ -1,0 +1,8 @@
+{
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 60,
+      "excludeFiles": "{notebooks/**,benchmarks/**,tests/**,node_modules/**,.next/**,runs/**,.cache/**}"
+    }
+  }
+}

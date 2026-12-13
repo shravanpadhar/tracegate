@@ -1,0 +1,90 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: pytest -q
+      - run: python -m tracegate validate
+
+  eval-gate:
+    needs: unit
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      pull-requests: write
+    concurrency:
+      group: eval-${{ github.ref }}
+      cancel-in-progress: true
+    env:
+      # Fork PRs get no secrets: the gate can then only replay what it has cached.
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      AGENT_PROVIDER: ${{ vars.AGENT_PROVIDER }}
+      AGENT_MODEL: ${{ vars.AGENT_MODEL }}
+      JUDGE_PROVIDER: ${{ vars.JUDGE_PROVIDER }}
+      JUDGE_MODEL: ${{ vars.JUDGE_MODEL }}
+      FALLBACK_PROVIDER: ${{ vars.FALLBACK_PROVIDER }}
+      FALLBACK_MODEL: ${{ vars.FALLBACK_MODEL }}
+      GEMINI_RPM: ${{ vars.GEMINI_RPM }}
+      GEMINI_DAILY_BUDGET: ${{ vars.GEMINI_DAILY_BUDGET }}
+      GROQ_RPM: ${{ vars.GROQ_RPM }}
+      GROQ_DAILY_BUDGET: ${{ vars.GROQ_DAILY_BUDGET }}
+      OPENROUTER_RPM: ${{ vars.OPENROUTER_RPM }}
+      OPENROUTER_DAILY_BUDGET: ${{ vars.OPENROUTER_DAILY_BUDGET }}
+      LIVE_BUDGET: ${{ vars.LIVE_BUDGET }}
+      APP_URL: ${{ vars.APP_URL }}
+      PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - name: Migrate database
+        if: env.DATABASE_URL != ''
+        run: python -m tracegate migrate
+      - name: Eval gate
+        run: >
+          python -m tracegate gate --mode replay-first
+          --trigger ${{ github.event_name == 'pull_request' && 'pr' || 'push' }}
+          --out gate_report.md
+      - name: Job summary
+        if: always() && hashFiles('gate_report.md') != ''
+        run: cat gate_report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-report
+          path: |
+            gate_report.md
+            runs/gate.json
+          if-no-files-found: ignore
+      - name: Sticky PR comment
+        if: >
+          always() && github.event_name == 'pull_request' && hashFiles('gate_report.md') != ''
+          && github.event.pull_request.head.repo.full_name == github.repository
+        uses: marocchino/sticky-pull-request-comment@v2
+        with:
+          path: gate_report.md
