@@ -2,9 +2,10 @@
 
 *Grade every step, gate every merge.*
 
-<!-- After deploying, replace YOUR-APP and uncomment:
-![eval gate](https://img.shields.io/endpoint?url=https://YOUR-APP.vercel.app/status)
--->
+[![eval gate](https://img.shields.io/endpoint?url=https://tracegate-three.vercel.app/status)](https://tracegate-three.vercel.app/runs)
+
+**Live demo: [tracegate-three.vercel.app](https://tracegate-three.vercel.app/)** ·
+[Playground](https://tracegate-three.vercel.app/playground)
 
 TraceGate grades every tool call an LLM agent makes and its final answer against 120 test cases with known
 correct answers, then blocks pull requests that make the agent worse, with the whole system designed to run
